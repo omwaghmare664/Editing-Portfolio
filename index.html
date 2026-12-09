@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -30,7 +30,7 @@
 <!-- Theme + JS flag set before first paint so the page never flashes the wrong theme. Dark is the default. -->
 <script>
 (function () {
-  var d = document.documentElement, t = 'dark';
+  var d = document.documentElement, t = 'light';
   try { var s = localStorage.getItem('theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
   d.setAttribute('data-theme', t);
   d.classList.add('js');
