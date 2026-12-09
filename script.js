@@ -10,7 +10,7 @@
   /* ---------- Theme toggle ---------- */
   var toggle = document.getElementById('theme-toggle');
   var themeMeta = document.querySelector('meta[name="theme-color"]');
-  var THEME_COLORS = { dark: '#101312', light: '#f4f6f3' };
+  var THEME_COLORS = { dark: '#15111d', light: '#f7f2fb' };
 
   function applyTheme(t) {
     root.setAttribute('data-theme', t);
