@@ -282,3 +282,85 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 .work-cta h2 { font: 400 clamp(2rem, 4.4vw, 3.3rem)/1.08 var(--serif); margin-bottom: 16px; max-width: 18ch; }
 .work-cta .lede { margin-top: 0; }
 @media (max-width: 680px) { .work-item-wide { grid-column: 1 / -1; } .work-grid { grid-template-columns: repeat(2, 1fr); gap: 24px 14px; } }
+
+/* =====================================================================
+   AMBIENT BACKGROUND (pastel grain gradient)
+   Fixed layer behind everything. Only transform + opacity are animated.
+   Each .bg-p wrapper is moved by script.js (mouse parallax);
+   its child runs the endless CSS loop, so the two never conflict.
+   ===================================================================== */
+.bg { --veil: .74; position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+:root[data-theme="light"] .bg { --veil: .18; }
+.bg-base { position: absolute; inset: 0; background: linear-gradient(120deg, #f4cfe0 0%, #d4d6f7 38%, #d3c6f1 70%, #f7d5c6 100%); }
+.bg-p { position: absolute; will-change: transform, opacity; }
+.bg-blob, .bg-glow, .bg-arc { position: absolute; inset: 0; will-change: transform, opacity; }
+
+.bg-blob { background: radial-gradient(closest-side, var(--c) 0%, color-mix(in srgb, var(--c) 55%, transparent) 45%, transparent 100%); }
+.b1 { left: -18%; top: 22%; width: 80vmax; height: 62vmax; --c: #a6caf8; }
+.b2 { left: -8%;  top: -22%; width: 62vmax; height: 52vmax; --c: #f8bfd4; }
+.b3 { left: 52%;  top: -20%; width: 62vmax; height: 50vmax; --c: #b496e6; }
+.b4 { left: 48%;  top: 42%;  width: 60vmax; height: 48vmax; --c: #fdcfb0; }
+.b5 { left: 14%;  top: 60%;  width: 62vmax; height: 46vmax; --c: #cbb6f2; }
+.b6 { left: 30%;  top: 14%;  width: 40vmax; height: 34vmax; --c: #f7b9d0; }
+.b1 .bg-blob { animation: drift-a 29s ease-in-out infinite, fade-a 23s ease-in-out infinite; }
+.b2 .bg-blob { animation: drift-b 37s ease-in-out infinite, fade-b 31s ease-in-out infinite; }
+.b3 .bg-blob { animation: drift-c 33s ease-in-out infinite, fade-a 27s ease-in-out infinite; }
+.b4 .bg-blob { animation: drift-d 39s ease-in-out infinite, fade-b 21s ease-in-out infinite; }
+.b5 .bg-blob { animation: drift-c 35s ease-in-out infinite reverse, fade-b 19s ease-in-out infinite; }
+.b6 .bg-blob { animation: drift-d 26s ease-in-out infinite reverse, fade-a 17s ease-in-out infinite; }
+
+/* soft white glows */
+.bg-glow { background: radial-gradient(closest-side, rgba(255, 255, 255, .95) 0%, rgba(255, 255, 255, .45) 40%, rgba(255, 255, 255, 0) 100%); animation: breathe 24s ease-in-out infinite; }
+.g1 { left: 4%;  top: 6%; width: 34vmax; height: 30vmax; }
+.g2 { left: 74%; top: 4%; width: 24vmax; height: 24vmax; }
+.g2 .bg-glow { animation-duration: 32s; animation-direction: reverse; }
+
+/* white arcs: a ring, masked to a crescent, that slowly sweeps and shimmers */
+.bg-arc {
+  border-radius: 50%;
+  background: radial-gradient(closest-side, transparent 70%, rgba(255, 255, 255, .35) 82%, rgba(255, 255, 255, .95) 91%, transparent 100%);
+  -webkit-mask-image: conic-gradient(from var(--a), transparent 0deg, #000 50deg, #000 95deg, transparent 150deg, transparent 360deg);
+          mask-image: conic-gradient(from var(--a), transparent 0deg, #000 50deg, #000 95deg, transparent 150deg, transparent 360deg);
+  animation: sweep 31s ease-in-out infinite, shimmer 19s ease-in-out infinite;
+}
+.a1 { left: 28%; top: 28%; width: 34vmax; height: 34vmax; --a: 200deg; }
+.a2 { left: 66%; top: -10%; width: 30vmax; height: 30vmax; --a: 20deg; }
+.a2 .bg-arc { animation-duration: 37s, 23s; animation-direction: reverse, normal; }
+.a3 { left: 2%; top: 0; width: 26vmax; height: 26vmax; --a: 250deg; }
+.a3 .bg-arc { animation-duration: 27s, 29s; }
+
+/* mouse-driven colour lean (opacity is set by script.js; 0 at rest) */
+.bg-warm, .bg-cool { position: absolute; inset: 0; opacity: 0; will-change: opacity; }
+.bg-warm { background: radial-gradient(70% 60% at 85% 80%, #ffcfae, transparent 70%), radial-gradient(60% 50% at 15% 90%, #f9bcd2, transparent 70%); }
+.bg-cool { background: radial-gradient(70% 60% at 15% 20%, #a4c8fa, transparent 70%), radial-gradient(60% 50% at 80% 10%, #b9a8f0, transparent 70%); }
+
+/* keeps text readable: dark mode dims the pastels, light mode barely touches them */
+.bg-veil { position: absolute; inset: 0; background: var(--bg); opacity: var(--veil); transition: opacity .3s var(--ease); }
+
+/* fine film grain (static, so it costs nothing per frame) */
+.bg-grain {
+  position: absolute; inset: 0; opacity: .55; mix-blend-mode: soft-light;
+  background-size: 260px 260px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* all loops return to their starting frame, so there is no visible seam */
+@keyframes drift-a { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 33% { transform: translate3d(5vmax, -3vmax, 0) scale(1.1); } 66% { transform: translate3d(-4vmax, 4vmax, 0) scale(.95); } }
+@keyframes drift-b { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 40% { transform: translate3d(-5vmax, 4vmax, 0) scale(1.12); } 75% { transform: translate3d(3vmax, -3vmax, 0) scale(.96); } }
+@keyframes drift-c { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 30% { transform: translate3d(4vmax, 5vmax, 0) scale(1.08); } 60% { transform: translate3d(-5vmax, 1vmax, 0) scale(1.14); } }
+@keyframes drift-d { 0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); } 50% { transform: translate3d(-6vmax, -4vmax, 0) scale(1.18); } }
+@keyframes fade-a { 0%, 100% { opacity: 1; } 50% { opacity: .72; } }
+@keyframes fade-b { 0%, 100% { opacity: .82; } 50% { opacity: 1; } }
+@keyframes breathe { 0%, 100% { transform: scale(1); opacity: .7; } 50% { transform: scale(1.22); opacity: 1; } }
+@keyframes sweep { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(16deg); } }
+@keyframes shimmer { 0%, 100% { opacity: .55; } 40% { opacity: 1; } 70% { opacity: .7; } }
+
+/* paused by script.js while the tab is hidden */
+.bg.is-paused .bg-blob, .bg.is-paused .bg-glow, .bg.is-paused .bg-arc { animation-play-state: paused; }
+
+@media (max-width: 680px) { .b6, .g2 { display: none; } }
+
+/* reduced motion: background becomes a still image (beats the global .01ms rule above) */
+@media (prefers-reduced-motion: reduce) {
+  .bg .bg-blob, .bg .bg-glow, .bg .bg-arc { animation: none !important; }
+}
