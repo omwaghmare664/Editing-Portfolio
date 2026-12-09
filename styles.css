@@ -2,16 +2,16 @@
    Dark-first. Mint (#B8F28A) is the only accent. Light theme is designed, not inverted. */
 
 :root {
-  --bg: #101312;
-  --surface: #252c28;
-  --surface-2: #1a1f1c;
-  --text: #f4f6f3;
-  --muted: #aeb8b0;
-  --accent: #b8f28a;
-  --accent-ink: #101312;      /* text on mint fills */
-  --accent-text: #b8f28a;     /* mint used as text/links */
-  --line: rgba(244, 246, 243, .12);
-  --shadow: 0 24px 60px -30px rgba(0, 0, 0, .7);
+  --bg: #15111d;                          /* deep aubergine: the pastels glow through it */
+  --surface: rgba(38, 30, 54, .72);       /* frosted panels, background shows through */
+  --surface-2: rgba(28, 22, 41, .55);
+  --text: #f7f3fc;
+  --muted: #bdb3cf;
+  --accent: #c9b0ff;                      /* soft lilac, taken from the background */
+  --accent-ink: #17121f;                  /* text on lilac fills */
+  --accent-text: #d3bfff;                 /* lilac used as text/links */
+  --line: rgba(247, 243, 252, .14);
+  --shadow: 0 24px 60px -30px rgba(8, 4, 18, .75);
 
   --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -24,16 +24,16 @@
 }
 
 :root[data-theme="light"] {
-  --bg: #f4f6f3;
-  --surface: #e4e9e2;
-  --surface-2: #ebefe9;
-  --text: #101312;
-  --muted: #4d5a52;
-  --accent: #b8f28a;
-  --accent-ink: #101312;
-  --accent-text: #2f6a1b;     /* mint is too light as text on a light page */
-  --line: rgba(16, 19, 18, .14);
-  --shadow: 0 24px 60px -34px rgba(16, 19, 18, .35);
+  --bg: #f7f2fb;
+  --surface: rgba(255, 255, 255, .62);    /* frosted white panels over the pastels */
+  --surface-2: rgba(255, 255, 255, .42);
+  --text: #1b1626;                        /* deep violet-ink, softer than pure black */
+  --muted: #54496b;
+  --accent: #6f4fd8;                      /* deep violet: strong against the pastels */
+  --accent-ink: #ffffff;
+  --accent-text: #5a3dc2;                 /* violet used as text/links */
+  --line: rgba(27, 22, 38, .15);
+  --shadow: 0 24px 60px -34px rgba(70, 40, 130, .35);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -289,8 +289,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
    Each .bg-p wrapper is moved by script.js (mouse parallax);
    its child runs the endless CSS loop, so the two never conflict.
    ===================================================================== */
-.bg { --veil: .74; position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-:root[data-theme="light"] .bg { --veil: .18; }
+.bg { --veil: .7; position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+:root[data-theme="light"] .bg { --veil: .12; }
 .bg-base { position: absolute; inset: 0; background: linear-gradient(120deg, #f4cfe0 0%, #d4d6f7 38%, #d3c6f1 70%, #f7d5c6 100%); }
 .bg-p { position: absolute; will-change: transform, opacity; }
 .bg-blob, .bg-glow, .bg-arc { position: absolute; inset: 0; will-change: transform, opacity; }
